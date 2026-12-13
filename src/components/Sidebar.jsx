@@ -29,9 +29,12 @@ function Sidebar({ active }) {
           <br />
           Al Akhawayn University
         </p>
-        <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-foreground">
-          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
-          Applying to PhD programs · Fall 2027
+        <p className="mt-4 inline-flex items-start gap-2.5 rounded-lg border border-border bg-surface px-3 py-2 text-xs leading-5">
+          <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" />
+          <span>
+            <span className="block font-medium text-foreground">Applying to graduate programs</span>
+            <span className="block text-muted-foreground">Fall 2027</span>
+          </span>
         </p>
 
         <div className="mt-6 grid gap-2 sm:max-w-sm lg:max-w-none">
