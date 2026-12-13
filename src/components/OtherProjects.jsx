@@ -20,17 +20,20 @@ const projects = [
 function OtherProjects() {
   return (
     <Section id="projects" title="Other Projects">
-      <ul className="space-y-3 text-base leading-7">
+      <ul className="divide-y divide-border border-y border-border">
         {projects.map((project) => (
-          <li key={project.name}>
-            <span className="font-semibold text-board-50">{project.name}</span> — {project.description}{' '}
-            <span className="whitespace-nowrap">
+          <li key={project.name} className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+            <p>
+              <span className="font-semibold text-foreground">{project.name}</span>
+              <span className="text-muted-foreground"> — {project.description}</span>
+            </p>
+            <p className="flex shrink-0 gap-4 text-sm">
               {project.links.map((link) => (
-                <span key={link.label}>
-                  [<Link href={link.href}>{link.label}</Link>]{' '}
-                </span>
+                <Link key={link.label} href={link.href} aria-label={`${project.name}: ${link.label}`}>
+                  {link.label}
+                </Link>
               ))}
-            </span>
+            </p>
           </li>
         ))}
       </ul>

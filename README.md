@@ -53,23 +53,30 @@ npm run lint
 
 ```
 public/
-	cv.pdf                    served at /cv.pdf
+	cv.pdf                      served at /cv.pdf
 	figures/adv-patch-fig2.png  figure from the adv-patch-traffic-signs repo
 src/
+	index.css                   design tokens (light + dark) and base styles
+	navigation.js               section ids, nav items, profile links
+	useActiveSection.js         which section is being read (nav highlight)
 	components/
-		ui.jsx                Section, Entry, Link, Bullets
-		Navbar.jsx
-		About.jsx             bio, buttons, skills line
-		Research.jsx          Research Experience + Research Project
-		Publications.jsx
-		Teaching.jsx
-		OtherProjects.jsx
-		Contact.jsx
-	pages/Home.jsx            section order
-	index.css
-	main.jsx
-index.html                  title, meta description, Open Graph tags
+		ui.jsx                Section, Card, EntryHeader, ButtonLink, Link, Bullets, StatGrid, Tags
+		Sidebar.jsx           identity, links, section nav (sticky on desktop)
+		MobileHeader.jsx      sticky header + accessible menu below the lg breakpoint
+		About.jsx, Research.jsx, Publications.jsx, Teaching.jsx, OtherProjects.jsx, Contact.jsx
+	pages/Home.jsx              layout and section order
+index.html                    title, meta description, Open Graph tags, fonts
+tailwind.config.js            maps Tailwind colors to the tokens
 ```
+
+## Design System
+
+- **Colors are semantic tokens** (`--background`, `--surface`, `--foreground`, `--muted-foreground`, `--primary`, `--accent`, ...) defined as HSL in `src/index.css`, with a dark theme that follows the visitor's system setting. Components use the token names (`bg-surface`, `text-muted-foreground`), never raw colors.
+- **Palette:** deep blue primary (trust, technology) with its complement, amber, as a sparing accent for markers and indicators. Every text/background pair meets WCAG AA (4.5:1) in both themes; borders and focus rings meet 3:1. Re-check contrast after changing a token.
+- **Type:** IBM Plex Sans (400/500/600) for text, IBM Plex Mono for metadata (dates, labels, tags). Body text is 16px or larger.
+- **Variants, not overrides:** buttons (`primary`, `secondary`) and other building blocks live in `src/components/ui.jsx`.
+- **Accessibility:** skip link, visible focus rings, 44px touch targets on mobile, a disclosure menu with `aria-expanded` and Escape to close, `aria-current` on the active nav item.
+- **Motion:** short transitions on color/opacity/transform only; scroll smoothing and the intro fade are disabled for visitors who prefer reduced motion.
 
 ## Updating Content
 

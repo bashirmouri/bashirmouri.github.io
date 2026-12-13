@@ -2,9 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Design tokens. Components use only these semantic names (through Tailwind:
+ * bg-surface, text-muted-foreground, ...), never raw colors.
+ * Values are HSL channels; every text/background pair meets WCAG AA (4.5:1)
+ * in both themes, and borders and focus rings meet 3:1.
+ */
 @layer base {
   :root {
     color-scheme: light;
+
+    --background: 220 20% 98%;
+    --surface: 0 0% 100%;
+    --surface-muted: 220 20% 96%;
+    --foreground: 222 40% 12%;
+    --muted-foreground: 220 12% 38%;
+    --border: 220 16% 89%;
+    --border-strong: 220 12% 58%;
+
+    /* Primary: deep blue (trust, technology). Accent: amber, its complement
+       (attention, caution), used sparingly for markers and indicators. */
+    --primary: 221 68% 34%;
+    --primary-hover: 221 70% 27%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 221 70% 96%;
+    --accent: 30 90% 40%;
+    --accent-strong: 28 85% 30%;
+    --ring: 221 68% 45%;
+
+    --radius: 0.75rem;
+    --shadow-card: 0 1px 2px hsl(222 40% 12% / 0.04), 0 8px 24px -12px hsl(222 40% 12% / 0.12);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+
+      --background: 224 32% 8%;
+      --surface: 224 28% 11%;
+      --surface-muted: 224 24% 14%;
+      --foreground: 216 30% 93%;
+      --muted-foreground: 218 16% 70%;
+      --border: 222 20% 19%;
+      --border-strong: 222 14% 44%;
+
+      --primary: 214 90% 72%;
+      --primary-hover: 214 95% 80%;
+      --primary-foreground: 224 40% 10%;
+      --primary-soft: 222 45% 18%;
+      --accent: 36 95% 56%;
+      --accent-strong: 38 95% 64%;
+      --ring: 214 90% 72%;
+
+      --shadow-card: 0 1px 2px hsl(0 0% 0% / 0.3), 0 8px 24px -12px hsl(0 0% 0% / 0.5);
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -14,43 +65,34 @@
   }
 
   body {
-    @apply m-0 font-body text-board-100 antialiased;
-    background: linear-gradient(160deg, #f7f5ef 0%, #f2eee3 100%);
-  }
-
-  #root {
-    @apply min-h-screen;
+    @apply bg-background font-sans text-base leading-7 text-foreground antialiased;
   }
 
   h1,
   h2,
   h3 {
-    @apply font-heading tracking-tight text-board-50;
+    @apply font-semibold tracking-tight text-foreground;
+  }
+
+  :focus-visible {
+    @apply rounded-sm outline outline-2 outline-offset-2 outline-ring;
+  }
+
+  ::selection {
+    @apply bg-primary-soft text-foreground;
   }
 }
 
 @layer components {
-  .page-shell {
-    @apply mx-auto w-full max-w-4xl px-5 sm:px-8;
-  }
-
-  .section-title {
-    @apply text-2xl font-semibold sm:text-3xl;
-  }
-
   .text-link {
-    @apply font-semibold text-accent-500 underline decoration-accent-300 underline-offset-2 transition-colors hover:text-accent-900 hover:decoration-accent-700;
+    @apply font-medium text-primary underline decoration-primary/35 decoration-1 underline-offset-[3px] transition-colors duration-150 hover:text-primary-hover hover:decoration-current;
   }
 
-  .btn {
-    @apply inline-flex items-center justify-center rounded-md border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500;
+  .eyebrow {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground;
   }
 
-  .btn-primary {
-    @apply border-accent-500 bg-accent-500 text-white hover:border-accent-700 hover:bg-accent-700;
-  }
-
-  .btn-secondary {
-    @apply border-board-600 bg-white/80 text-board-50 hover:border-accent-500 hover:text-accent-700;
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-3 focus:shadow-card;
   }
 }
