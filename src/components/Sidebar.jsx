@@ -15,7 +15,7 @@ function Sidebar({ active }) {
           width="224"
           height="224"
           alt="Portrait of Bashir Mouri"
-          className="h-28 w-28 rounded-card object-cover"
+          className="h-28 w-28 rounded-card object-cover lg:[@media(max-height:880px)]:h-20 lg:[@media(max-height:880px)]:w-20"
         />
 
         <h1 className="mt-5 text-3xl sm:text-4xl lg:text-3xl">Bashir Mouri</h1>
@@ -50,7 +50,7 @@ function Sidebar({ active }) {
         </div>
       </div>
 
-      <nav aria-label="Sections" className="mt-10 hidden lg:block">
+      <nav aria-label="Sections" className="mt-10 hidden lg:block lg:[@media(max-height:880px)]:mt-6">
         <ul className="border-l border-border">
           {navItems.map((item) => {
             const isActive = item.sections.includes(active)
@@ -59,7 +59,7 @@ function Sidebar({ active }) {
                 <a
                   href={item.href}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`-ml-px flex min-h-9 items-center border-l-2 pl-4 text-sm transition-colors duration-150 ${
+                  className={`-ml-px flex min-h-9 items-center lg:[@media(max-height:880px)]:min-h-8 border-l-2 pl-4 text-sm transition-colors duration-150 ${
                     isActive
                       ? 'border-accent font-semibold text-foreground'
                       : 'border-transparent text-muted-foreground hover:border-border-strong hover:text-foreground'
@@ -73,7 +73,7 @@ function Sidebar({ active }) {
         </ul>
       </nav>
 
-      <p className="hidden pt-10 text-xs text-muted-foreground lg:block">Last updated December 2026</p>
+      <p className="hidden pt-10 text-xs text-muted-foreground lg:block lg:[@media(max-height:880px)]:pt-6">Last updated December 2026</p>
     </aside>
   )
 }
