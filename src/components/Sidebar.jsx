@@ -10,8 +10,6 @@ function Sidebar({ active }) {
       className="pt-8 sm:pt-10 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-y-auto lg:pb-14 lg:pt-16"
     >
       <div className="motion-safe:animate-fade-in-up">
-        {/* TODO(headshot): add the photo as public/headshot.jpg (224×224 px, under ~60 KB), then
-            replace the monogram tile below with:
         <img
           src="/headshot.jpg"
           width="224"
@@ -19,13 +17,6 @@ function Sidebar({ active }) {
           alt="Portrait of Bashir Mouri"
           className="h-28 w-28 rounded-card object-cover"
         />
-        */}
-        <div
-          aria-hidden="true"
-          className="flex h-12 w-12 items-center justify-center rounded-card bg-primary font-mono text-lg font-semibold text-primary-foreground"
-        >
-          BM
-        </div>
 
         <h1 className="mt-5 text-3xl sm:text-4xl lg:text-3xl">Bashir Mouri</h1>
         {/* Each part stays on one line, so a wrap never starts a line with a separator. */}
