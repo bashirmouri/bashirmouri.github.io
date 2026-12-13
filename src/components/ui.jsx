@@ -104,6 +104,32 @@ export function StatGrid({ stats, label }) {
   )
 }
 
+// Figure preview in a bordered frame, capped at 320px tall (scaled, never cropped);
+// selecting it opens the full-size image in a new tab. The caption is the children.
+export function Figure({ src, width, height, alt, children }) {
+  return (
+    <figure>
+      <a
+        href={src}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block overflow-hidden rounded-card border border-border bg-white p-3 transition-colors duration-150 hover:border-border-strong sm:p-4"
+      >
+        <img
+          src={src}
+          width={width}
+          height={height}
+          loading="lazy"
+          decoding="async"
+          className="h-auto max-h-80 w-full object-contain"
+          alt={alt}
+        />
+      </a>
+      <figcaption className="mt-3 text-sm leading-6 text-muted-foreground">{children}</figcaption>
+    </figure>
+  )
+}
+
 export function Tags({ items, label }) {
   return (
     <ul aria-label={label} className="flex flex-wrap gap-2">

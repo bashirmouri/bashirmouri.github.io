@@ -30,7 +30,12 @@ export function useActiveSection(ids) {
 
     const update = () => {
       if (locked) return
-      const line = window.innerHeight * 0.3
+      // Sections near the end of the page can't scroll up to the 30% line, so over the
+      // last 70% of a viewport of scrolling the line moves down to the viewport's bottom
+      // edge, and each of those sections is highlighted in turn instead of being skipped.
+      const vh = window.innerHeight
+      const remaining = document.documentElement.scrollHeight - (vh + window.scrollY)
+      const line = vh * 0.3 + Math.max(0, vh * 0.7 - remaining)
       let current = ids[0]
       for (const id of ids) {
         const el = document.getElementById(id)

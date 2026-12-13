@@ -2,7 +2,7 @@
 
 Academic homepage for Bashir Mouri (security of machine learning in cyber-physical systems), served at https://bashirmouri.github.io/.
 
-The page is a single page with these sections: About, Research Experience, Research Project, Publications & Reports, Teaching & Leadership, Other Projects, Contact.
+The page is a single page with these sections: About, News, Research Experience, Research Project, Publications & Reports, Teaching & Leadership, Other Projects, Contact.
 
 **Stable URLs (linked from applications, do not rename):** `/` and `/cv.pdf`.
 
@@ -57,13 +57,13 @@ public/
 	figures/adv-patch-fig2.png  figure from the adv-patch-traffic-signs repo
 src/
 	index.css                   design tokens (light + dark) and base styles
-	navigation.js               section ids, nav items, profile links
+	navigation.js               section ids, nav items, profile links, email addresses
 	useActiveSection.js         which section is being read (nav highlight)
 	components/
-		ui.jsx                Section, Card, EntryHeader, ButtonLink, Link, Bullets, StatGrid, Tags
+		ui.jsx                Section, Card, EntryHeader, ButtonLink, Link, Bullets, StatGrid, Figure, Tags
 		Sidebar.jsx           identity, links, section nav (sticky on desktop)
 		MobileHeader.jsx      sticky header + accessible menu below the lg breakpoint
-		About.jsx, Research.jsx, Publications.jsx, Teaching.jsx, OtherProjects.jsx, Contact.jsx
+		About.jsx, News.jsx, Research.jsx, Publications.jsx, Teaching.jsx, OtherProjects.jsx, Contact.jsx
 	pages/Home.jsx              layout and section order
 index.html                    title, meta description, Open Graph tags, fonts
 tailwind.config.js            maps Tailwind colors to the tokens

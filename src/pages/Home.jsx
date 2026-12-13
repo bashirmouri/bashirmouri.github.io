@@ -1,6 +1,7 @@
 import MobileHeader from '../components/MobileHeader'
 import Sidebar from '../components/Sidebar'
 import About from '../components/About'
+import News from '../components/News'
 import { ResearchExperience, ResearchProject } from '../components/Research'
 import Publications from '../components/Publications'
 import Teaching from '../components/Teaching'
@@ -25,6 +26,7 @@ function Home() {
         <div className="min-w-0 max-w-3xl lg:py-4">
           <main id="main" tabIndex={-1} className="focus:outline-none">
             <About />
+            <News />
             <ResearchExperience />
             <ResearchProject />
             <Publications />

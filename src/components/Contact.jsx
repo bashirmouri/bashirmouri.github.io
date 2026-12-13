@@ -1,10 +1,18 @@
 ﻿import { Link, Section } from './ui'
-import { profileLinks } from '../navigation'
+import { personalEmail, profileLinks, universityEmail } from '../navigation'
+
+// Until the personal address is set (see navigation.js), only the university one is listed.
+const emails = personalEmail
+  ? [
+      { text: personalEmail, href: `mailto:${personalEmail}` },
+      { text: universityEmail, href: `mailto:${universityEmail}`, note: '(university)' },
+    ]
+  : [{ text: universityEmail, href: `mailto:${universityEmail}` }]
 
 const contacts = [
-  { label: 'Email', text: 'b.mouri@aui.ma', href: profileLinks.email },
-  { label: 'GitHub', text: 'github.com/bashirmouri', href: profileLinks.github },
-  { label: 'LinkedIn', text: 'linkedin.com/in/bashir-mouri', href: profileLinks.linkedin },
+  { label: 'Email', links: emails },
+  { label: 'GitHub', links: [{ text: 'github.com/bashirmouri', href: profileLinks.github }] },
+  { label: 'LinkedIn', links: [{ text: 'linkedin.com/in/bashir-mouri', href: profileLinks.linkedin }] },
 ]
 
 function Contact() {
@@ -15,7 +23,12 @@ function Contact() {
           <div key={contact.label} className="contents">
             <dt className="eyebrow pt-1">{contact.label}</dt>
             <dd className="min-w-0 break-words">
-              <Link href={contact.href}>{contact.text}</Link>
+              {contact.links.map((link) => (
+                <span key={link.href} className="block">
+                  <Link href={link.href}>{link.text}</Link>
+                  {link.note && <span className="text-muted-foreground"> {link.note}</span>}
+                </span>
+              ))}
             </dd>
           </div>
         ))}

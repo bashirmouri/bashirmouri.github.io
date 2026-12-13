@@ -10,11 +10,6 @@ const projects = [
       { label: 'Code', href: 'https://github.com/bashirmouri/chess-puzzle-app' },
     ],
   },
-  {
-    name: 'Aura Bakery',
-    description: 'Bilingual (EN/FR) React storefront with a validated cart, WhatsApp checkout, and an AI chatbot.',
-    links: [{ label: 'Live', href: 'https://www.aurabakery.shop' }],
-  },
 ]
 
 function OtherProjects() {

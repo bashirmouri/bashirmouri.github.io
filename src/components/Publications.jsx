@@ -19,14 +19,6 @@ const entries = [
   {
     body: (
       <>
-        <Me />. Research internship report, College of Computing, Mohammed VI Polytechnic University (UM6P).
-      </>
-    ),
-    venue: '2026. Available on request.',
-  },
-  {
-    body: (
-      <>
         <Me />. <em>Adversarial Patch Attacks on Traffic-Sign Perception: From Pixels to Driving Behaviour.</em>
       </>
     ),

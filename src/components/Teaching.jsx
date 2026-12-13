@@ -3,7 +3,7 @@ import { EntryHeader, Section } from './ui'
 const entries = [
   {
     title: 'Teaching Lab Assistant',
-    date: 'Sep 2026 – present · Sep – Dec 2024',
+    date: 'Fall 2026 – present · Fall 2024',
     meta: 'Center for Teaching & Learning, Al Akhawayn University',
     text: 'Support 100+ undergraduate students in introductory programming labs, helping with Python and C programming, debugging, and core computing concepts.',
   },
