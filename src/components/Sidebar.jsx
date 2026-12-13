@@ -7,7 +7,7 @@ function Sidebar({ active }) {
   return (
     <aside
       aria-label="Profile"
-      className="pt-8 sm:pt-10 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-y-auto lg:py-14"
+      className="pt-8 sm:pt-10 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-y-auto lg:pb-14 lg:pt-16"
     >
       <div className="motion-safe:animate-fade-in-up">
         {/* TODO(headshot): add the photo as public/headshot.jpg (224×224 px, under ~60 KB), then
@@ -82,7 +82,7 @@ function Sidebar({ active }) {
         </ul>
       </nav>
 
-      <p className="mt-auto hidden pt-10 text-xs text-muted-foreground lg:block">Last updated December 2026</p>
+      <p className="hidden pt-10 text-xs text-muted-foreground lg:block">Last updated December 2026</p>
     </aside>
   )
 }

@@ -20,7 +20,7 @@ function Home() {
       </a>
       <MobileHeader active={active} />
 
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16 xl:gap-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 min-[1440px]:ml-36 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16 xl:gap-24">
         <Sidebar active={active} />
 
         <div className="min-w-0 max-w-3xl lg:py-4">
