@@ -14,7 +14,7 @@ function Contact() {
           </div>
 
           <p className="section-lede mt-4 max-w-2xl">
-            Available for Summer 2026 software engineering internships, with focus on backend, full-stack, and security-oriented roles.
+            Available for Summer 2027 software engineering internships, with focus on backend, full-stack, and security-oriented roles.
           </p>
 
           <p className="mt-2 text-sm text-board-100">Response time: within 24 hours.</p>

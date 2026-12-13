@@ -84,4 +84,4 @@ src/
 
 ## Deployment
 
-Run `npm run build` and deploy the generated dist/ folder to your hosting provider.
+The site is served by GitHub Pages from the `docs/` folder. Run `npm run build` (which writes to `docs/`), then commit and push the updated `docs/` folder.
