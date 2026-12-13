@@ -1,40 +1,40 @@
-import ChessPieceIcon from './ChessPieceIcon'
-
 const navItems = [
-  { label: 'About', href: '#hero' },
+  { label: 'About', href: '#about' },
+  { label: 'Research', href: '#research' },
+  { label: 'Publications', href: '#publications' },
+  { label: 'Teaching', href: '#teaching' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#services' },
   { label: 'Contact', href: '#contact' },
 ]
 
 function Navbar() {
   return (
-    <header className="sticky top-0 z-30 border-b border-board-600/70 bg-board-800/95 shadow-[0_10px_24px_-20px_rgba(31,41,55,0.5)] backdrop-blur-xl supports-[backdrop-filter]:bg-board-800/90">
-      <nav className="section-shell flex flex-wrap items-center justify-between gap-3 py-4 sm:py-5">
-        <a href="#hero" className="group flex items-center gap-3">
+    <header className="sticky top-0 z-30 border-b border-board-600/80 bg-board-800/95 backdrop-blur supports-[backdrop-filter]:bg-board-800/85">
+      <nav
+        aria-label="Main"
+        className="page-shell flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+      >
+        <a href="#about" className="flex items-center gap-3">
           <img
             src="/bashirlogo.png"
-            alt="Bashir logo"
-            className="h-10 w-10 rounded-lg border border-board-600/70 object-cover shadow-sm"
+            alt=""
+            width="36"
+            height="36"
+            className="h-9 w-9 rounded-md border border-board-600/80 object-cover"
           />
-          <div className="leading-none">
-            <p className="font-heading text-lg font-semibold text-board-50">Bashir</p>
-            <p className="text-xs uppercase tracking-[0.18em] text-accent-700">CS Student | Systems + AI</p>
-          </div>
-          <ChessPieceIcon
-            piece="king"
-            className="h-5 w-5 text-highlight-500 transition group-hover:-translate-y-0.5 motion-safe:animate-piece-slide"
-          />
+          <span className="leading-tight">
+            <span className="block font-heading text-base font-semibold text-board-50">Bashir Mouri</span>
+            <span className="block text-xs font-semibold text-accent-700">
+              Security · Machine Learning · Autonomous Systems
+            </span>
+          </span>
         </a>
 
-        <ul className="flex flex-wrap items-center justify-end gap-2 sm:gap-3">
+        <ul className="-mx-1 flex gap-x-4 overflow-x-auto whitespace-nowrap px-1 text-sm font-semibold sm:gap-x-5">
           {navItems.map((item) => (
             <li key={item.href}>
-              <a
-                className="coord-chip group hover:border-highlight-500/70 hover:bg-board-700"
-                href={item.href}
-              >
-                <span className="text-sm font-semibold text-board-50">{item.label}</span>
+              <a className="text-board-100 transition-colors hover:text-accent-700" href={item.href}>
+                {item.label}
               </a>
             </li>
           ))}

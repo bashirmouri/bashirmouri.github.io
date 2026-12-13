@@ -24,51 +24,8 @@ export default {
           700: '#245747',
           900: '#17362d',
         },
-        highlight: {
-          100: '#f9edd7',
-          300: '#d6b578',
-          500: '#b9913a',
-          700: '#8d6e2d',
-          900: '#5a451d',
-        },
-      },
-      keyframes: {
-        moveIn: {
-          '0%': {
-            opacity: '0',
-            transform: 'translateY(18px)',
-          },
-          '100%': {
-            opacity: '1',
-            transform: 'translateY(0)',
-          },
-        },
-        squarePulse: {
-          '0%, 100%': {
-            boxShadow: '0 0 0 0 rgba(185, 145, 58, 0)',
-          },
-          '50%': {
-            boxShadow: '0 0 0 10px rgba(185, 145, 58, 0.24)',
-          },
-        },
-        pieceSlide: {
-          '0%': {
-            opacity: '0',
-            transform: 'translate(-10px, 8px)',
-          },
-          '100%': {
-            opacity: '1',
-            transform: 'translate(0, 0)',
-          },
-        },
-      },
-      animation: {
-        'move-in': 'moveIn 700ms ease-out both',
-        'square-pulse': 'squarePulse 2.8s ease-in-out infinite',
-        'piece-slide': 'pieceSlide 750ms ease-out both',
       },
     },
   },
   plugins: [],
 }
-

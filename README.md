@@ -1,17 +1,10 @@
-# Bashir Portfolio
+# Bashir Mouri — Research Homepage
 
-Personal portfolio website showcasing full-stack projects, technical capabilities, and contact details.
+Academic homepage for Bashir Mouri (security of machine learning in cyber-physical systems), served at https://bashirmouri.github.io/.
 
-## Overview
+The page is a single page with these sections: About, Research Experience, Research Project, Publications & Reports, Teaching & Leadership, Other Projects, Contact.
 
-This site is built as a single-page experience with focused sections for projects, skills, and contact. The project cards surface quick highlights with optional deep-dive case study details to keep the page scannable.
-
-## Features
-
-- Project case studies with highlights and expandable details
-- Skills sections grouped by backend, frontend, security, and adversarial thinking
-- Clear primary calls to action for projects and contact
-- Responsive layout and consistent typographic system
+**Stable URLs (linked from applications, do not rename):** `/` and `/cv.pdf`.
 
 ## Tech Stack
 
@@ -60,27 +53,30 @@ npm run lint
 
 ```
 public/
-	bashirlogo.png
+	cv.pdf                    served at /cv.pdf
+	figures/adv-patch-fig2.png  figure from the adv-patch-traffic-signs repo
 src/
 	components/
-		Contact.jsx
-		Hero.jsx
+		ui.jsx                Section, Entry, Link, Bullets
 		Navbar.jsx
-		ProjectCard.jsx
-		Projects.jsx
-		Services.jsx
-	pages/
-		Home.jsx
+		About.jsx             bio, buttons, skills line
+		Research.jsx          Research Experience + Research Project
+		Publications.jsx
+		Teaching.jsx
+		OtherProjects.jsx
+		Contact.jsx
+	pages/Home.jsx            section order
 	index.css
 	main.jsx
+index.html                  title, meta description, Open Graph tags
 ```
 
-## Customize Content
+## Updating Content
 
-- Project data: edit the projects array in src/components/Projects.jsx
-- Skills and capabilities: edit the services array in src/components/Services.jsx
-- Contact details: update src/components/Contact.jsx
-- Global styles and utilities: adjust src/index.css and tailwind.config.js
+- Text lives in the component for each section in `src/components/`.
+- To update the CV, replace `public/cv.pdf` (keep the file name) and rebuild.
+- Keep numbers consistent with the CV and the technical report.
+- Do not add the UM6P internship report to this repository: it is available on request only.
 
 ## Deployment
 

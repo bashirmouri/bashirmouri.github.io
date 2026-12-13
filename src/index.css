@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -9,12 +7,10 @@
     color-scheme: light;
   }
 
-  * {
-    @apply box-border;
-  }
-
-  html {
-    scroll-behavior: smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -28,78 +24,33 @@
 
   h1,
   h2,
-  h3,
-  h4 {
+  h3 {
     @apply font-heading tracking-tight text-board-50;
-  }
-
-  a {
-    @apply transition duration-200;
   }
 }
 
 @layer components {
-  .section-shell {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  .page-shell {
+    @apply mx-auto w-full max-w-4xl px-5 sm:px-8;
   }
 
   .section-title {
-    @apply text-3xl font-semibold text-board-50 sm:text-4xl;
+    @apply text-2xl font-semibold sm:text-3xl;
   }
 
-  .section-kicker {
-    @apply text-sm font-semibold uppercase tracking-[0.22em] text-accent-500;
+  .text-link {
+    @apply font-semibold text-accent-500 underline decoration-accent-300 underline-offset-2 transition-colors hover:text-accent-900 hover:decoration-accent-700;
   }
 
-  .section-lede {
-    @apply text-sm leading-7 text-board-100 sm:text-base;
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500;
   }
 
-  .section-panel {
-    @apply rounded-3xl border border-board-600/70 bg-board-800/95 shadow-[0_22px_48px_-36px_rgba(31,41,55,0.28)];
+  .btn-primary {
+    @apply border-accent-500 bg-accent-500 text-white hover:border-accent-700 hover:bg-accent-700;
   }
 
-  .hero-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(to right, rgba(47, 110, 91, 0.14) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(47, 110, 91, 0.14) 1px, transparent 1px),
-      radial-gradient(circle at 18% 12%, rgba(185, 145, 58, 0.18), transparent 42%),
-      radial-gradient(circle at 85% 8%, rgba(47, 110, 91, 0.2), transparent 40%);
-    background-size: 56px 56px, 56px 56px, 100% 100%, 100% 100%;
-    opacity: 0.6;
-    pointer-events: none;
-  }
-
-  .board-grid-bg {
-    @apply relative overflow-hidden;
-  }
-
-  .board-grid-bg::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(to right, rgba(47, 110, 91, 0.1) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(47, 110, 91, 0.1) 1px, transparent 1px);
-    background-size: 52px 52px;
-    opacity: 0.42;
-    pointer-events: none;
-  }
-
-  .move-tile {
-    @apply transition duration-300 ease-out;
-  }
-
-  .move-tile:hover {
-    transform: translateY(-6px);
-    box-shadow:
-      0 22px 36px -28px rgba(31, 41, 55, 0.34),
-      0 0 0 1px rgba(185, 145, 58, 0.46);
-  }
-
-  .coord-chip {
-    @apply inline-flex items-center gap-2 rounded-full border border-board-600/60 bg-board-800/90 px-3 py-1.5 text-board-100 backdrop-blur;
+  .btn-secondary {
+    @apply border-board-600 bg-white/80 text-board-50 hover:border-accent-500 hover:text-accent-700;
   }
 }
